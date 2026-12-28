@@ -4,7 +4,7 @@ Controleert webapps op toegankelijkheid in een echte browser: contrast in lichte
 
 *English: checks web apps for accessibility problems in a real browser: contrast in light and dark mode, keyboard use, names for screen readers and narrow screens. Gives one report in Dutch and English. Runs as a GitHub Action or by hand with Node.js. `node check.js --help` lists the options.*
 
-![Het rapport over de drie testpagina's](docs/overview.png)
+![Het rapport met een tabel van alle apps](docs/overview.png)
 
 ## Wat er wordt gecontroleerd
 
