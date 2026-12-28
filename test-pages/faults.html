@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Every fault on this page is there on purpose. test.js checks that each one is found. -->
+<html>
+<head><meta charset="utf-8"><title>Faults</title>
+<style>
+  body { font: 16px/1.5 sans-serif; margin: 0; background: #fff; color: #111 }
+  main { padding: 16px }
+  .pale { color: #aaa }
+  @media (prefers-color-scheme: dark) { body { background: #111; color: #eee } .night { color: #333 } }
+  #invisible:focus { outline: none }
+  #fake { cursor: pointer; display: inline-block; padding: 8px; border: 1px solid }
+  #wide { width: 600px; background: #ddd; color: #111 }
+  .tiny { width: 12px; height: 12px; padding: 0; border: 0; background: #06c; display: inline-block }
+  #bar { position: fixed; top: 0; left: 0; right: 0; height: 90px; background: #024; color: #fff; z-index: 2 }
+  main { padding-top: 100px }
+  @keyframes spin { to { transform: rotate(1turn) } }
+  #spinner { width: 20px; height: 20px; border: 3px solid; animation: spin 1s infinite linear }
+</style></head>
+<body>
+<div id="bar">Fixed bar</div>
+<main>
+  <h1>Faults</h1>
+  <p class="pale" id="pale">Pale text</p>
+  <p class="night" id="night">Only unreadable in dark mode</p>
+  <button type="button" id="nameless"></button>
+  <input id="unlabelled">
+  <button type="button" id="invisible">No outline</button>
+  <div id="fake">Only for the mouse</div>
+  <canvas id="drawing" width="60" height="30"></canvas>
+  <div><button type="button" class="tiny" id="one" aria-label="One"></button><button type="button" class="tiny" id="two" aria-label="Two"></button></div>
+  <div id="spinner" aria-hidden="true"></div>
+  <div id="wide">Too wide</div>
+  <div id="rows"></div>
+  <input aria-label="Trap" id="trap">
+  <button type="button" id="after">After</button>
+</main>
+<script>
+  document.getElementById('rows').innerHTML = Array.from({ length: 40 }, (_, i) => `<p><button type="button" id="row${i}">Row ${i}</button></p>`).join('');
+  document.getElementById('fake').addEventListener('click', () => {});
+  document.getElementById('drawing').addEventListener('pointermove', () => {});
+  document.getElementById('trap').addEventListener('keydown', (e) => { if (e.key === 'Tab' && !e.shiftKey) e.preventDefault(); });
+</script>
+</body></html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- Looks a lot like faults.html, but nothing is wrong. test.js checks that nothing is reported. -->
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Clean</title>
+<style>
+  body { font: 16px/1.5 sans-serif; margin: 0; background: #fff; color: #111 }
+  main { padding: 16px }
+  @media (prefers-color-scheme: dark) { body { background: #111; color: #eee } }
+  :focus-visible { outline: 3px solid #06c; outline-offset: 2px }
+  .level { display: block; padding: 8px; cursor: pointer }
+  .level:has(:focus-visible) { outline: 3px solid #06c }
+  .level input { outline: 0 }
+  .file { display: inline-block; padding: 8px; border: 1px solid; cursor: pointer }
+  .file input { position: absolute; opacity: 0; width: 1px; height: 1px }
+  .file:focus-within { outline: 3px solid #06c }
+  .scroll { overflow-x: auto }
+  .scroll table { width: 700px }
+  @keyframes spin { to { transform: rotate(1turn) } }
+  #spinner { width: 20px; height: 20px; border: 3px solid; animation: spin 1s infinite linear }
+  @media (prefers-reduced-motion: reduce) { #spinner { animation: none } }
+</style></head>
+<body>
+<main>
+  <h1>Clean</h1>
+  <button type="button" id="example">Example</button>
+  <label class="level"><input type="radio" name="level" checked> Level one</label>
+  <label class="level"><input type="radio" name="level"> Level two</label>
+  <label class="file">Choose a file<input type="file"></label>
+  <p><label>Date <input type="date"></label></p>
+  <div id="spinner" aria-hidden="true"></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Table"><table><tr><th scope="col">A</th><th scope="col">B</th></tr><tr><td>1</td><td>2</td></tr></table></div>
+  <p id="late" hidden>Example text</p>
+  <dialog aria-labelledby="ask"><h2 id="ask">Sure?</h2><button type="button">Yes</button> <button type="button">No</button></dialog>
+</main>
+<script>
+  document.getElementById('example').addEventListener('click', () => { document.getElementById('late').hidden = false; });
+</script>
+</body></html>

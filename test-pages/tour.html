@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<!-- A tour that covers the page while the Tab key still reaches what is behind it. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Tour</title>
+<style>
+  :focus-visible { outline: 3px solid #06c }
+  #shade { position: fixed; inset: 0; background: #000c; color: #fff; display: grid; place-items: center }
+</style></head>
+<body>
+<main><h1>Tour</h1><button type="button">Behind one</button> <button type="button">Behind two</button></main>
+<div id="shade" role="dialog" aria-label="Tour"><button type="button" id="next">Next</button></div>
+<script>document.getElementById('next').addEventListener('click', () => document.getElementById('shade').remove());</script>
+</body></html>

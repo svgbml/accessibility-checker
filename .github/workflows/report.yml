@@ -1,0 +1,30 @@
+# Checks every app in the portal and publishes the report at https://svgbml.github.io/accessibility-checker/
+name: Report
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: report
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      # Exit code 2 means that some app could not be checked. The report says which one, so publish it anyway.
+      - run: node check.js --portal https://svgbml.github.io/tools.json --fail-on never --out site/index.html --json site/results.json || [ $? = 2 ]
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: site }
+      - uses: actions/deploy-pages@v5
+        id: deploy

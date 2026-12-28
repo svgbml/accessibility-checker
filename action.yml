@@ -1,0 +1,21 @@
+name: Accessibility checker
+description: Checks a web app for accessibility problems in a real browser, including keyboard and dark mode
+branding:
+  icon: eye
+  color: yellow
+inputs:
+  pages:
+    description: Pages, folders or addresses to check, separated by spaces
+    default: .
+  portal:
+    description: Address of a tools.json; checks every app in that list
+    default: ''
+  report:
+    description: Where the report goes
+    default: accessibility-report.html
+  fail-on:
+    description: Lowest level that gives a red cross (critical, serious, moderate, minor or never)
+    default: serious
+runs:
+  using: node24
+  main: check.js
